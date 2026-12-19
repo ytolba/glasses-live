@@ -21,7 +21,7 @@ on your phone. File names point into `GlassesLive/`.
 
 `HEVCDecoder.swift` decodes each HEVC sample with VideoToolbox into an NV12 `CVPixelBuffer`. It
 waits for a keyframe and resets after repeated failures. `LiveClient.push(pixelBuffer:)` wraps the
-buffer in an `RTCVideoFrame` and hands it to an `RTCVideoSource` adapted to 504×896 at 15 fps.
+buffer in an `RTCVideoFrame` and hands it to an `RTCVideoSource` adapted to 720×1280 at 30 fps.
 The same track feeds the on-screen preview (`RTCMTLVideoView`), the WebRTC sender and the clip
 recorder.
 

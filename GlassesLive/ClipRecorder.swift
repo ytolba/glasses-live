@@ -68,9 +68,9 @@ final class ClipRecorder: NSObject, RTCVideoRenderer, @unchecked Sendable {
         AVVideoWidthKey: Int(Self.size.width),
         AVVideoHeightKey: Int(Self.size.height),
         AVVideoCompressionPropertiesKey: [
-          AVVideoAverageBitRateKey: 6_000_000,
-          AVVideoExpectedSourceFrameRateKey: 15,
-          AVVideoMaxKeyFrameIntervalKey: 30,
+          AVVideoAverageBitRateKey: 10_000_000,
+          AVVideoExpectedSourceFrameRateKey: 30,
+          AVVideoMaxKeyFrameIntervalKey: 60,
           AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
         ],
       ])
@@ -328,7 +328,7 @@ final class ClipRecorder: NSObject, RTCVideoRenderer, @unchecked Sendable {
 
   private static func hostNow() -> CMTime { CMClockGetTime(CMClockGetHostTimeClock()) }
 
-  /// The frame as WebRTC has it: maybe cropped (when adapted to 504×896) and maybe rotated
+  /// The frame as WebRTC has it: maybe cropped (when the source adapts it) and maybe rotated
   /// (the iPhone camera delivers landscape buffers marked for rotation).
   private static func image(from buffer: RTCCVPixelBuffer, rotation: RTCVideoRotation) -> CIImage? {
     let pixels = buffer.pixelBuffer

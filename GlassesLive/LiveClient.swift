@@ -93,7 +93,7 @@ final class LiveClient: NSObject, ObservableObject {
       tap = device.tap
     }
     videoSource = factory.videoSource()
-    videoSource.adaptOutputFormat(toWidth: 504, height: 896, fps: 15)
+    videoSource.adaptOutputFormat(toWidth: 720, height: 1280, fps: 30)
     videoTrack = factory.videoTrack(with: videoSource, trackId: "camera")
     frameCapturer = RTCVideoCapturer(delegate: videoSource)
     super.init()
@@ -133,7 +133,7 @@ final class LiveClient: NSObject, ObservableObject {
         } ?? formats.first
       guard let format else { return }
       let capturer = RTCCameraVideoCapturer(delegate: videoSource)
-      capturer.startCapture(with: device, format: format, fps: 15)
+      capturer.startCapture(with: device, format: format, fps: 30)
       phoneCapturer = capturer
     } else {
       phoneCapturer?.stopCapture()

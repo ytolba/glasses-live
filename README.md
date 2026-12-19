@@ -22,7 +22,7 @@ the glasses' camera, hears you through their microphones and answers through the
 "What am I looking at?", "Read me this menu", "Which of these is the decaf?": it answers about
 whatever is in front of you.
 
-- **Live video + voice to GPT-Live** over WebRTC: the glasses camera at 504×896, 15 fps, and
+- **Live video + voice to GPT-Live** over WebRTC: the glasses camera at 720×1280, 30 fps (the SDK steps down if the link is slow), and
   the glasses' mic and speakers over Bluetooth.
 - **Clips:** every session is recorded as a vertical 720×1280 MP4 with the camera, **your voice
   and the AI's voice mixed together**, and captions burned in.
@@ -42,7 +42,7 @@ whatever is in front of you.
 ```mermaid
 flowchart LR
   cam["Glasses camera"] -- "HEVC over Wi-Fi<br/>(Meta DAT SDK)" --> dec["HEVCDecoder"]
-  dec --> track["WebRTC video track<br/>504×896 @ 15 fps"]
+  dec --> track["WebRTC video track<br/>720×1280 @ 30 fps"]
   mic["Glasses mic<br/>(Bluetooth HFP)"] --> vpio["VoiceAudioDevice<br/>(voice-processing I/O)"]
   track --> pc["RTCPeerConnection"]
   vpio -- "your voice" --> pc
