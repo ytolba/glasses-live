@@ -168,8 +168,9 @@ final class GlassesCamera: ObservableObject {
     guard session.state == .started, camera == nil else { return }
 
     // HEVC keeps streaming with the phone locked or the app in the background
-    // (.raw pauses). 504x896 at 15 fps is plenty: GPT-Live samples and resizes frames anyway.
-    let config = StreamConfiguration(videoCodec: .hvc1, resolution: .medium, frameRate: 15)
+    // (.raw pauses). Ask for the glasses' best: 720x1280 at 30 fps over the Wi-Fi link.
+    // If bandwidth runs short, the SDK steps down itself (resolution first, then frame rate).
+    let config = StreamConfiguration(videoCodec: .hvc1, resolution: .high, frameRate: 30)
     do {
       guard let newCamera = try session.addCamera(config: config) else {
         errorMessage = "Couldn't open the glasses camera. Try again."
