@@ -1,0 +1,7 @@
+name = "glasses-live-session"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# Uncomment to force the model, whatever the app asks for.
+# [vars]
+# MODEL = "gpt-live-1.2"

@@ -1,0 +1,15 @@
+// Signing and identity. Committed defaults; put your own values in Config/Local.xcconfig
+// (git-ignored), which `scripts/setup.sh` creates for you.
+
+// Your Apple Developer Team ID (Xcode › Settings › Accounts, or developer.apple.com › Membership).
+DEVELOPMENT_TEAM =
+
+// Must be unique to you, e.g. com.yourname.glasseslive.
+GLASSES_LIVE_BUNDLE_ID = com.example.glasseslive
+
+// Meta Wearables Developer Center values. Leave META_APP_ID at 0 to use Developer Mode
+// (no app ID, no attestation): fine for personal use and development.
+META_APP_ID = 0
+CLIENT_TOKEN =
+
+#include? "Local.xcconfig"

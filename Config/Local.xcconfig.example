@@ -1,0 +1,3 @@
+// Copy to Config/Local.xcconfig (setup.sh does this) and fill in. This file is git-ignored.
+DEVELOPMENT_TEAM = ABCDE12345
+GLASSES_LIVE_BUNDLE_ID = com.yourname.glasseslive
